@@ -30,7 +30,7 @@ final readonly class PromoCode
     }
 
     /**
-     * Codes are matched case-insensitively and without surrounding spaces.
+     * Коды сравниваются без учёта регистра и пробелов по краям.
      */
     public static function normalizeCode(string $code): string
     {

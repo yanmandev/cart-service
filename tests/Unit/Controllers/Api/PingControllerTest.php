@@ -10,6 +10,7 @@ use Yii;
 
 final class PingControllerTest extends Unit
 {
+    // Ping отвечает pong, окружением и временем по Москве (+03:00).
     public function testPingReturnsPong(): void
     {
         $controller = new PingController('ping', Yii::$app);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ruleset name="cart-service">
-  <description>Coding standard for cart-service (PSR-12)</description>
+  <description>Стандарт кодирования cart-service (PSR-12)</description>
 
   <arg name="basepath" value="."/>
   <arg name="extensions" value="php"/>
@@ -20,13 +20,13 @@
 
   <rule ref="PSR12"/>
 
-  <!-- Bootstrap/entry files both define constants and execute code by design -->
+  <!-- Bootstrap-файлы по своей природе и объявляют константы, и выполняют код -->
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
     <exclude-pattern>config/bootstrap.php</exclude-pattern>
     <exclude-pattern>tests/_bootstrap.php</exclude-pattern>
   </rule>
 
-  <!-- Codeception hooks are named _before/_after -->
+  <!-- Хуки Codeception называются _before/_after -->
   <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
     <exclude-pattern>tests/*</exclude-pattern>
   </rule>

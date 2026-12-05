@@ -19,6 +19,7 @@ final class JsonRepositoriesTest extends Unit
 {
     use TempDataDir;
 
+    // Товары читаются из JSON: цена, категории, поиск по id.
     public function testProducts(): void
     {
         $repository = new JsonProductRepository($this->readerWith(['products.json' => [
@@ -40,6 +41,7 @@ final class JsonRepositoriesTest extends Unit
         $this->assertCount(1, $repository->all());
     }
 
+    // Категории читаются вместе с родителем, флагом скрытия и акцией.
     public function testCategories(): void
     {
         $repository = new JsonCategoryRepository($this->readerWith(['categories.json' => [
@@ -62,6 +64,7 @@ final class JsonRepositoriesTest extends Unit
         $this->assertNull($repository->find('nutrition')?->promotion);
     }
 
+    // Ссылка на несуществующую родительскую категорию — ошибка данных.
     public function testCategoryWithUnknownParentIsRejected(): void
     {
         $repository = new JsonCategoryRepository($this->readerWith(['categories.json' => [
@@ -74,6 +77,7 @@ final class JsonRepositoriesTest extends Unit
         $repository->all();
     }
 
+    // Юрлица читаются, оператор доставки определяется по флагу.
     public function testLegalEntitiesAndDeliveryOperator(): void
     {
         $repository = new JsonLegalEntityRepository($this->readerWith(['legal_entities.json' => [
@@ -85,6 +89,7 @@ final class JsonRepositoriesTest extends Unit
         $this->assertFalse($repository->find('merch')?->deliveryOperator);
     }
 
+    // Два оператора доставки — ошибка данных.
     public function testExactlyOneDeliveryOperatorIsRequired(): void
     {
         $repository = new JsonLegalEntityRepository($this->readerWith(['legal_entities.json' => [
@@ -97,6 +102,7 @@ final class JsonRepositoriesTest extends Unit
         $repository->all();
     }
 
+    // Промокод находится без учёта регистра и пробелов, минимальная сумма читается.
     public function testPromoCodesAreCaseInsensitive(): void
     {
         $repository = new JsonPromoCodeRepository($this->readerWith(['promo_codes.json' => [
@@ -117,6 +123,7 @@ final class JsonRepositoriesTest extends Unit
         $this->assertNull($repository->findByCode('UNKNOWN'));
     }
 
+    // Настройки магазина читаются: скидка, порог подарка, цены доставки.
     public function testSettings(): void
     {
         $repository = new JsonSettingsRepository($this->readerWith(['settings.json' => [
@@ -133,6 +140,7 @@ final class JsonRepositoriesTest extends Unit
         $this->assertSame(790, $settings->deliveryPrice(DeliveryType::Express)->toRubles());
     }
 
+    // Без цены для одного из типов доставки настройки невалидны.
     public function testSettingsWithoutDeliveryPriceAreRejected(): void
     {
         $repository = new JsonSettingsRepository($this->readerWith(['settings.json' => [
@@ -148,6 +156,7 @@ final class JsonRepositoriesTest extends Unit
         $repository->get();
     }
 
+    // Ошибка об отсутствующем поле указывает файл и номер записи.
     public function testMissingRequiredFieldNamesRecord(): void
     {
         $repository = new JsonProductRepository($this->readerWith(['products.json' => [
@@ -161,6 +170,7 @@ final class JsonRepositoriesTest extends Unit
         $repository->all();
     }
 
+    // Поле неверного типа (числовой id) — ошибка данных.
     public function testWrongFieldTypeIsRejected(): void
     {
         $repository = new JsonProductRepository($this->readerWith(['products.json' => [
@@ -172,6 +182,7 @@ final class JsonRepositoriesTest extends Unit
         $repository->all();
     }
 
+    // Повторяющийся id — ошибка данных.
     public function testDuplicateIdIsRejected(): void
     {
         $repository = new JsonProductRepository($this->readerWith(['products.json' => [

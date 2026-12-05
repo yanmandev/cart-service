@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Configuration shared by web, console and test applications.
+ * Общая конфигурация для web-, консольного и тестового приложений.
  */
 
 declare(strict_types=1);

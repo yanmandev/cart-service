@@ -9,6 +9,7 @@ use Codeception\Test\Unit;
 
 final class ApiResponseEnvelopeTest extends Unit
 {
+    // Успешный ответ оборачивается в конверт с success = true и исходными данными.
     public function testWrapsSuccessfulResponse(): void
     {
         $result = ApiResponseEnvelope::wrap(200, ['message' => 'pong']);
@@ -19,6 +20,7 @@ final class ApiResponseEnvelopeTest extends Unit
         );
     }
 
+    // Ответ с кодом ошибки получает success = false, данные сохраняются.
     public function testWrapsErrorResponse(): void
     {
         $result = ApiResponseEnvelope::wrap(404, ['message' => 'Page not found.']);
@@ -28,6 +30,7 @@ final class ApiResponseEnvelopeTest extends Unit
         $this->assertSame(['message' => 'Page not found.'], $result['data']);
     }
 
+    // Пустые данные (null) превращаются в пустой JSON-объект {}.
     public function testNullDataBecomesEmptyObject(): void
     {
         $result = ApiResponseEnvelope::wrap(204, null);

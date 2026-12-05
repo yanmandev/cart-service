@@ -7,7 +7,7 @@ namespace app\tests\Support;
 use app\components\storage\JsonFileReader;
 
 /**
- * Temporary data directory with JSON files for repository tests.
+ * Временный каталог с JSON-файлами для тестов репозиториев.
  */
 trait TempDataDir
 {
@@ -23,7 +23,7 @@ trait TempDataDir
     }
 
     /**
-     * @param array<string, mixed> $files file name => data to encode as JSON
+     * @param array<string, mixed> $files имя файла => данные, которые запишутся в него как JSON
      */
     private function readerWith(array $files): JsonFileReader
     {

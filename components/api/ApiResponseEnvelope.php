@@ -8,7 +8,7 @@ use yii\base\Event;
 use yii\web\Response;
 
 /**
- * Wraps every JSON API response into a unified envelope:
+ * Оборачивает каждый JSON-ответ API в единый конверт:
  *
  * {
  *     "success": true,
@@ -16,7 +16,7 @@ use yii\web\Response;
  *     "data": {}
  * }
  *
- * Errors rendered by the Yii error handler are wrapped the same way, with `success: false`.
+ * Ошибки, которые рендерит обработчик ошибок Yii, оборачиваются так же, с `success: false`.
  */
 final class ApiResponseEnvelope
 {

@@ -6,11 +6,11 @@
 /vendor
 composer.phar
 
-# Local env overrides (never commit secrets)
+# Локальные переопределения env (секреты не коммитим)
 .env.local
 .env.*.local
 
-# Yii runtime
+# Рабочие файлы Yii
 /runtime/*
 !/runtime/.gitignore
 /web/assets
@@ -20,6 +20,6 @@ composer.phar
 /tests/Support/output/*
 !/tests/Support/output/.gitignore
 
-# OS
+# Файлы ОС
 .DS_Store
 Thumbs.db

@@ -10,6 +10,7 @@ use InvalidArgumentException;
 
 final class PercentTest extends Unit
 {
+    // Допустимые проценты, включая дробные и границы 0 и 100.
     public function testCreatesValidPercent(): void
     {
         $this->assertSame(10, Percent::of(10)->toNumber());
@@ -20,6 +21,8 @@ final class PercentTest extends Unit
     }
 
     /**
+     * Отрицательные, больше 100 и нечисловые проценты отклоняются.
+     *
      * @dataProvider invalidValues
      */
     public function testRejectsInvalidValue(string $value): void
@@ -41,6 +44,7 @@ final class PercentTest extends Unit
         ];
     }
 
+    // Сравнение процентов не зависит от записи (10 и 10.0 равны).
     public function testComparison(): void
     {
         $this->assertTrue(Percent::of(15)->greaterThan(Percent::of(10)));

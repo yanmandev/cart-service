@@ -7,7 +7,7 @@ namespace app\components\clock;
 use DateTimeImmutable;
 
 /**
- * Source of the current time. Always returns shop-local time (Europe/Moscow).
+ * Источник текущего времени. Всегда возвращает время магазина (Europe/Moscow).
  */
 interface ClockInterface
 {

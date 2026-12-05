@@ -11,7 +11,7 @@ use DateTimeInterface;
 use UnexpectedValueException;
 
 /**
- * Navigation over the category hierarchy.
+ * Навигация по дереву категорий.
  */
 final class CategoryTree
 {
@@ -20,7 +20,7 @@ final class CategoryTree
     }
 
     /**
-     * The category and all its ancestors, starting from the category itself.
+     * Категория и все её предки, начиная с самой категории.
      *
      * @return list<Category>
      */
@@ -47,13 +47,13 @@ final class CategoryTree
     }
 
     /**
-     * Promotions that work on the given moment for products in the given categories:
-     * the categories' own promotions plus those inherited from ancestors.
-     * Hidden categories give no promotion, but do not block their ancestors' promotions.
+     * Акции, действующие в указанный момент для товаров из указанных категорий:
+     * собственные акции категорий плюс унаследованные от предков.
+     * Скрытые категории акцию не дают, но и не блокируют акции своих предков.
      *
      * @param list<string> $categoryIds
      *
-     * @return array<string, CategoryPromotion> keyed by id of the category that owns the promotion
+     * @return array<string, CategoryPromotion> ключ — id категории, которой принадлежит акция
      */
     public function activePromotions(array $categoryIds, DateTimeInterface $moment): array
     {

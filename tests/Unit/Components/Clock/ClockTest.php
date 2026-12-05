@@ -11,6 +11,7 @@ use Yii;
 
 final class ClockTest extends Unit
 {
+    // DI-контейнер отдаёт системные часы в московском часовом поясе.
     public function testContainerProvidesMoscowSystemClock(): void
     {
         $clock = Yii::$container->get(ClockInterface::class);
@@ -18,6 +19,7 @@ final class ClockTest extends Unit
         $this->assertSame('Europe/Moscow', $clock->now()->getTimezone()->getName());
     }
 
+    // FixedClock всегда возвращает один и тот же заданный момент.
     public function testFixedClockIsFrozen(): void
     {
         $clock = FixedClock::at('2026-12-05 12:00:00');

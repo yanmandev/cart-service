@@ -11,7 +11,7 @@ interface CategoryRepositoryInterface
     public function find(string $id): ?Category;
 
     /**
-     * @return array<string, Category> keyed by id
+     * @return array<string, Category> ключ — id
      */
     public function all(): array;
 }

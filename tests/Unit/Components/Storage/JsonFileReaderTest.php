@@ -24,6 +24,7 @@ final class JsonFileReaderTest extends Unit
         rmdir($this->dir);
     }
 
+    // Корректный JSON-файл читается в массив, кириллица не портится.
     public function testReadsJsonFile(): void
     {
         file_put_contents($this->dir . '/items.json', '[{"id": 1, "name": "Протеин"}]');
@@ -33,6 +34,7 @@ final class JsonFileReaderTest extends Unit
         $this->assertSame([['id' => 1, 'name' => 'Протеин']], $data);
     }
 
+    // Отсутствующий файл приводит к StorageException.
     public function testThrowsWhenFileMissing(): void
     {
         $this->expectException(StorageException::class);
@@ -40,6 +42,7 @@ final class JsonFileReaderTest extends Unit
         (new JsonFileReader($this->dir))->read('missing.json');
     }
 
+    // Битый JSON приводит к StorageException.
     public function testThrowsOnInvalidJson(): void
     {
         file_put_contents($this->dir . '/broken.json', '{not json');

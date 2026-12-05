@@ -11,10 +11,10 @@ use TypeError;
 use ValueError;
 
 /**
- * Base for repositories backed by a JSON file with a list of records.
+ * База для репозиториев поверх JSON-файла со списком записей.
  *
- * The file is read and hydrated once, on first access. Any malformed record makes
- * the whole file invalid: a StorageException names the file and the record index.
+ * Файл читается и гидрируется один раз, при первом обращении. Любая битая запись делает
+ * невалидным весь файл: StorageException указывает файл и номер записи.
  *
  * @template T of object
  */
@@ -42,7 +42,7 @@ abstract class AbstractJsonRepository
     abstract protected function keyOf(object $item): string;
 
     /**
-     * Hook for checks across all records (e.g. "exactly one delivery operator").
+     * Хук для проверок по всем записям сразу (например, «ровно один оператор доставки»).
      *
      * @param array<string, T> $items
      *

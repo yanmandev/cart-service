@@ -10,7 +10,7 @@ use yii\rest\Controller;
 use yii\web\Response;
 
 /**
- * Base controller for API endpoints: JSON only, no authentication.
+ * Базовый контроллер API: только JSON, без аутентификации.
  */
 abstract class ApiController extends Controller
 {

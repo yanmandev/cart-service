@@ -15,10 +15,11 @@ use Codeception\Test\Unit;
 use Yii;
 
 /**
- * Checks the real data/ files shipped with the service: they load and all references resolve.
+ * Проверяет реальные файлы data/, которые идут с сервисом: они загружаются и все ссылки в них находятся.
  */
 final class DataIntegrityTest extends Unit
 {
+    // Реальные файлы data/ загружаются, все ссылки между товарами, категориями и юрлицами находятся.
     public function testAllReferencesResolve(): void
     {
         $products = Yii::$container->get(ProductRepositoryInterface::class);
@@ -46,6 +47,7 @@ final class DataIntegrityTest extends Unit
         $this->assertNotNull($products->find($settings->giftProductId), 'Gift product exists.');
     }
 
+    // Демо-данные дают ожидаемые акции и промокоды на 5 декабря 2026.
     public function testDemoScenarios(): void
     {
         $categories = Yii::$container->get(CategoryRepositoryInterface::class);
@@ -53,11 +55,11 @@ final class DataIntegrityTest extends Unit
         $tree = new CategoryTree($categories);
         $december5 = FixedClock::at('2026-12-05 12:00')->now();
 
-        // Promotion of "protein" reaches nested "whey".
+        // Акция «protein» доходит до вложенной «whey».
         $this->assertSame(['protein'], array_keys($tree->activePromotions(['whey'], $december5)));
-        // Hidden "plant-protein" gives no own 20%, parent's 10% still works.
+        // Скрытая «plant-protein» не даёт свои 20%, а 10% родителя действуют.
         $this->assertSame(['protein'], array_keys($tree->activePromotions(['plant-protein'], $december5)));
-        // New year sale has not started yet on December 5.
+        // Новогодняя распродажа 5 декабря ещё не началась.
         $this->assertSame(['protein'], array_keys($tree->activePromotions(['whey', 'new-year-sale'], $december5)));
 
         $this->assertFalse($promoCodes->findByCode('BLACKFRIDAY')?->isValidOn($december5));

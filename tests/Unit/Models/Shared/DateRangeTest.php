@@ -12,6 +12,7 @@ use InvalidArgumentException;
 
 final class DateRangeTest extends Unit
 {
+    // Обе границы периода включаются целиком, до последней секунды дня.
     public function testBoundsAreInclusive(): void
     {
         $range = DateRange::fromStrings('2026-12-01', '2026-12-31');
@@ -22,17 +23,19 @@ final class DateRangeTest extends Unit
         $this->assertFalse($range->contains($this->moscow('2027-01-01 00:00:00')));
     }
 
+    // Дата берётся в часовом поясе переданного момента, а не в UTC.
     public function testUsesCalendarDateOfGivenTimezone(): void
     {
         $range = DateRange::fromStrings('2026-12-01', '2026-12-31');
 
-        // 2026-11-30 22:00 UTC is already 2026-12-01 01:00 in Moscow.
+        // 2026-11-30 22:00 UTC — это уже 2026-12-01 01:00 по Москве.
         $utc = new DateTimeImmutable('2026-11-30 22:00:00', new DateTimeZone('UTC'));
 
         $this->assertFalse($range->contains($utc));
         $this->assertTrue($range->contains($utc->setTimezone(new DateTimeZone('Europe/Moscow'))));
     }
 
+    // Открытые границы (null) не ограничивают период.
     public function testOpenBounds(): void
     {
         $this->assertTrue(DateRange::fromStrings(null, '2026-12-31')->contains($this->moscow('2000-01-01')));
@@ -40,6 +43,7 @@ final class DateRangeTest extends Unit
         $this->assertTrue(DateRange::unbounded()->contains($this->moscow('now')));
     }
 
+    // Период, где начало позже конца, отклоняется.
     public function testRejectsInvertedRange(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -47,6 +51,7 @@ final class DateRangeTest extends Unit
         DateRange::fromStrings('2026-12-31', '2026-12-01');
     }
 
+    // Несуществующая дата (30 февраля) отклоняется.
     public function testRejectsInvalidDate(): void
     {
         $this->expectException(InvalidArgumentException::class);

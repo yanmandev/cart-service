@@ -9,7 +9,7 @@ use app\models\shared\Percent;
 use DateTimeInterface;
 
 /**
- * Percent discount on a category for a period of days.
+ * Процентная скидка на категорию на период дней.
  */
 final readonly class CategoryPromotion
 {

@@ -1,4 +1,4 @@
-# Always LF: the code runs in a Linux container (shebang in `yii`, .env, shell scripts).
+# Всегда LF: код выполняется в Linux-контейнере (shebang в `yii`, .env, shell-скрипты).
 * text=auto eol=lf
 
 *.bat text eol=crlf

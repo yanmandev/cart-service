@@ -9,10 +9,10 @@ use DateTimeInterface;
 use InvalidArgumentException;
 
 /**
- * Inclusive range of calendar days. Either bound may be open (null).
+ * Диапазон календарных дней, границы включаются. Любая граница может быть открытой (null).
  *
- * A moment is compared by its calendar date in its own timezone, so callers pass
- * shop-local time (the clock already returns Europe/Moscow).
+ * Момент сравнивается по календарной дате в его собственном часовом поясе, поэтому
+ * передавать нужно время магазина (часы уже возвращают Europe/Moscow).
  */
 final class DateRange
 {

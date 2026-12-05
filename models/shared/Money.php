@@ -7,11 +7,11 @@ namespace app\models\shared;
 use InvalidArgumentException;
 
 /**
- * Non-negative amount of money in rubles.
+ * Неотрицательная денежная сумма в рублях.
  *
- * Arithmetic is done with bcmath at a high internal scale, so a chain of percent
- * discounts does not accumulate float errors. Rounding to whole rubles happens
- * only when explicitly requested (roundToRubles / toRubles).
+ * Арифметика на bcmath с повышенной внутренней точностью, поэтому цепочка процентных
+ * скидок не накапливает ошибок float. Округление до целых рублей — только по явному
+ * запросу (roundToRubles / toRubles).
  */
 final class Money
 {
@@ -62,7 +62,7 @@ final class Money
     }
 
     /**
-     * The given percent of this amount: 1000 × 15% = 150.
+     * Указанный процент от суммы: 1000 × 15% = 150.
      */
     public function percentOf(Percent $percent): self
     {
@@ -70,7 +70,7 @@ final class Money
     }
 
     /**
-     * This amount reduced by the given percent: 1000 − 15% = 850.
+     * Сумма, уменьшенная на указанный процент: 1000 − 15% = 850.
      */
     public function withDiscount(Percent $percent): self
     {
@@ -78,11 +78,11 @@ final class Money
     }
 
     /**
-     * Rounds half up to whole rubles: 99.5 → 100, 99.49 → 99.
+     * Округление до целых рублей, половина вверх: 99.5 → 100, 99.49 → 99.
      */
     public function roundToRubles(): self
     {
-        // bcadd truncates towards zero, the amount is never negative.
+        // bcadd отбрасывает дробную часть к нулю, сумма никогда не отрицательная.
         return new self(bcadd(bcadd($this->amount, '0.5', 0), '0', self::SCALE));
     }
 
@@ -117,7 +117,7 @@ final class Money
     }
 
     /**
-     * Exact decimal representation, e.g. "2691.000000".
+     * Точное десятичное представление, например "2691.000000".
      */
     public function amount(): string
     {

@@ -10,7 +10,7 @@ enum DeliveryType: string
     case Express = 'express';
 
     /**
-     * Express delivery is never free, whatever the order amount.
+     * Экспресс-доставка не бывает бесплатной при любой сумме заказа.
      */
     public function canBeFree(): bool
     {

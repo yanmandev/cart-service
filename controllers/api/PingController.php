@@ -8,7 +8,7 @@ use app\components\api\ApiController;
 use Yii;
 
 /**
- * Health-check endpoint: GET /api/ping
+ * Проверка работоспособности API: GET /api/ping
  */
 final class PingController extends ApiController
 {

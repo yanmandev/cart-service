@@ -18,8 +18,8 @@ final readonly class Category
     }
 
     /**
-     * The category's own promotion if it works on the given moment.
-     * A hidden category never gives its promotion.
+     * Собственная акция категории, если она действует в указанный момент.
+     * Скрытая категория свою акцию не даёт.
      */
     public function activePromotionOn(DateTimeInterface $moment): ?CategoryPromotion
     {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace app\models\catalog;
 
 /**
- * Seller of products. Each legal entity receives its own payment for an order.
+ * Продавец товаров. Каждое юрлицо получает по заказу отдельный платёж.
  */
 final readonly class LegalEntity
 {

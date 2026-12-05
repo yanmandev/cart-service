@@ -13,6 +13,7 @@ use Codeception\Test\Unit;
 
 final class CategoryTest extends Unit
 {
+    // Акция категории действует только в свой период.
     public function testPromotionWorksWithinItsPeriod(): void
     {
         $category = $this->category(promotion: $this->promotion(10, '2026-12-01', '2026-12-31'));
@@ -21,6 +22,7 @@ final class CategoryTest extends Unit
         $this->assertNull($category->activePromotionOn(FixedClock::at('2027-01-01')->now()));
     }
 
+    // Скрытая категория не даёт свою акцию даже в период её действия.
     public function testHiddenCategoryGivesNoPromotion(): void
     {
         $category = $this->category(hidden: true, promotion: $this->promotion(10, '2026-12-01', '2026-12-31'));
@@ -28,6 +30,7 @@ final class CategoryTest extends Unit
         $this->assertNull($category->activePromotionOn(FixedClock::at('2026-12-05')->now()));
     }
 
+    // Акция с нулевым процентом считается недействующей.
     public function testZeroPercentPromotionIsInactive(): void
     {
         $category = $this->category(promotion: $this->promotion(0, '2026-12-01', '2026-12-31'));
@@ -35,6 +38,7 @@ final class CategoryTest extends Unit
         $this->assertNull($category->activePromotionOn(FixedClock::at('2026-12-05')->now()));
     }
 
+    // Категория без акции ничего не даёт; категория без родителя — корневая.
     public function testCategoryWithoutPromotion(): void
     {
         $this->assertNull($this->category()->activePromotionOn(FixedClock::at('2026-12-05')->now()));

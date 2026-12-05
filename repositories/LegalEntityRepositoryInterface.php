@@ -11,12 +11,12 @@ interface LegalEntityRepositoryInterface
     public function find(string $id): ?LegalEntity;
 
     /**
-     * @return array<string, LegalEntity> keyed by id
+     * @return array<string, LegalEntity> ключ — id
      */
     public function all(): array;
 
     /**
-     * The legal entity that receives payment for delivery.
+     * Юрлицо, которое получает оплату за доставку.
      */
     public function deliveryOperator(): LegalEntity;
 }

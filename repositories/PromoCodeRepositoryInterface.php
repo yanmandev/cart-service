@@ -9,7 +9,7 @@ use app\models\promo\PromoCode;
 interface PromoCodeRepositoryInterface
 {
     /**
-     * Case-insensitive lookup.
+     * Поиск без учёта регистра.
      */
     public function findByCode(string $code): ?PromoCode;
 }

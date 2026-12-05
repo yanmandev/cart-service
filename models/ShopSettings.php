@@ -10,12 +10,12 @@ use app\models\shared\Percent;
 use InvalidArgumentException;
 
 /**
- * Shop-wide pricing rules: registered customer discount, gift threshold, delivery prices.
+ * Общие правила магазина: скидка зарегистрированному покупателю, порог подарка, цены доставки.
  */
 final readonly class ShopSettings
 {
     /**
-     * @param array<string, Money> $deliveryPrices keyed by DeliveryType value
+     * @param array<string, Money> $deliveryPrices ключ — значение DeliveryType
      */
     public function __construct(
         public Percent $registeredCustomerDiscount,

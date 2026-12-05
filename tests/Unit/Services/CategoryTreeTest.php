@@ -16,13 +16,13 @@ use DateTimeImmutable;
 use UnexpectedValueException;
 
 /**
- * Tree used in tests:
+ * Дерево категорий в тестах:
  *
  *   nutrition
  *   └── protein (10%)
  *       ├── whey
- *       └── plant-protein (20%, hidden)
- *   sale (25%, from 2026-12-20)
+ *       └── plant-protein (20%, скрыта)
+ *   sale (25%, с 2026-12-20)
  */
 final class CategoryTreeTest extends Unit
 {
@@ -55,6 +55,7 @@ final class CategoryTreeTest extends Unit
         $this->now = FixedClock::at('2026-12-05 12:00')->now();
     }
 
+    // Цепочка категорий идёт от самой категории вверх до корня.
     public function testLineageStartsWithCategoryAndGoesUp(): void
     {
         $ids = array_map(static fn (Category $c): string => $c->id, $this->tree->lineage('whey'));
@@ -62,6 +63,7 @@ final class CategoryTreeTest extends Unit
         $this->assertSame(['whey', 'protein', 'nutrition'], $ids);
     }
 
+    // Акция родителя распространяется на вложенную категорию.
     public function testPromotionIsInheritedByNestedCategory(): void
     {
         $promotions = $this->tree->activePromotions(['whey'], $this->now);
@@ -69,6 +71,7 @@ final class CategoryTreeTest extends Unit
         $this->assertSame(['protein'], array_keys($promotions));
     }
 
+    // Скрытая категория не даёт свою акцию, но акция родителя продолжает действовать.
     public function testHiddenCategoryGivesNoPromotionButParentStillDoes(): void
     {
         $promotions = $this->tree->activePromotions(['plant-protein'], $this->now);
@@ -76,6 +79,7 @@ final class CategoryTreeTest extends Unit
         $this->assertSame(['protein'], array_keys($promotions));
     }
 
+    // Акции нескольких категорий товара собираются без дублей общего родителя.
     public function testCollectsPromotionsFromSeveralCategoriesWithoutDuplicates(): void
     {
         $promotions = $this->tree->activePromotions(
@@ -86,11 +90,13 @@ final class CategoryTreeTest extends Unit
         $this->assertSame(['protein', 'sale'], array_keys($promotions));
     }
 
+    // Акции вне своего периода не попадают в результат.
     public function testInactivePromotionsAreSkipped(): void
     {
         $this->assertSame([], $this->tree->activePromotions(['sale'], $this->now));
     }
 
+    // Неизвестная категория — исключение.
     public function testUnknownCategoryFails(): void
     {
         $this->expectException(UnexpectedValueException::class);
@@ -98,6 +104,7 @@ final class CategoryTreeTest extends Unit
         $this->tree->lineage('missing');
     }
 
+    // Зацикленное дерево категорий обнаруживается, а не уводит в бесконечный цикл.
     public function testCycleIsDetected(): void
     {
         $tree = new CategoryTree(new InMemoryCategoryRepository(

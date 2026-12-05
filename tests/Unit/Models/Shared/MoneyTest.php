@@ -11,6 +11,7 @@ use InvalidArgumentException;
 
 final class MoneyTest extends Unit
 {
+    // Сумма создаётся из целого числа и из строки с дробной частью.
     public function testCreatesFromIntAndString(): void
     {
         $this->assertSame(2990, Money::of(2990)->toRubles());
@@ -19,6 +20,8 @@ final class MoneyTest extends Unit
     }
 
     /**
+     * Отрицательные, нечисловые и экспоненциальные суммы отклоняются.
+     *
      * @dataProvider invalidAmounts
      */
     public function testRejectsInvalidAmount(string $amount): void
@@ -41,6 +44,7 @@ final class MoneyTest extends Unit
         ];
     }
 
+    // Сложение, вычитание и умножение на количество.
     public function testArithmetic(): void
     {
         $money = Money::of(1000);
@@ -50,6 +54,7 @@ final class MoneyTest extends Unit
         $this->assertSame(3000, $money->multiply(3)->toRubles());
     }
 
+    // Вычитание, которое увело бы сумму в минус, запрещено.
     public function testSubtractCannotGoNegative(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -57,6 +62,7 @@ final class MoneyTest extends Unit
         Money::of(100)->subtract(Money::of(101));
     }
 
+    // Процент от суммы и сумма со скидкой, в том числе с дробным процентом.
     public function testPercentAndDiscount(): void
     {
         $money = Money::of(2990);
@@ -66,6 +72,7 @@ final class MoneyTest extends Unit
         $this->assertSame('2765.750000', $money->withDiscount(Percent::of('7.5'))->amount());
     }
 
+    // Цепочка скидок считается без потери точности, округление только в конце.
     public function testSequentialDiscountsKeepPrecision(): void
     {
         // 2990 − 10% − 5% − 10% = 2300.805 → 2301
@@ -79,6 +86,8 @@ final class MoneyTest extends Unit
     }
 
     /**
+     * Округление до рубля: половина и больше — вверх, меньше половины — вниз.
+     *
      * @dataProvider roundingCases
      */
     public function testRoundsHalfUp(string $amount, int $expected): void
@@ -101,6 +110,7 @@ final class MoneyTest extends Unit
         ];
     }
 
+    // Сравнение сумм не зависит от записи (100 и 100.00 равны).
     public function testComparison(): void
     {
         $this->assertTrue(Money::of(100)->equals(Money::of('100.00')));

@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Loads environment variables and defines Yii constants.
+ * Загружает переменные окружения и определяет константы Yii.
  *
- * Priority (highest first):
- *   1. real environment variables (docker-compose, CI, shell);
- *   2. .env.{APP_ENV} — environment-specific overrides (e.g. .env.dev);
- *   3. .env — base values (production defaults).
+ * Приоритет (от высшего к низшему):
+ *   1. реальные переменные окружения (docker-compose, CI, shell);
+ *   2. .env.{APP_ENV} — переопределения для окружения (например, .env.dev);
+ *   3. .env — базовые значения (production).
  */
 
 declare(strict_types=1);

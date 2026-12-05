@@ -7,7 +7,7 @@ namespace app\components\clock;
 use DateTimeImmutable;
 
 /**
- * Clock frozen at a given moment: for tests and reproducible calculations.
+ * Часы, остановленные на заданном моменте: для тестов и воспроизводимых расчётов.
  */
 final class FixedClock implements ClockInterface
 {

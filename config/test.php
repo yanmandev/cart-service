@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Test application configuration (used by Codeception Yii2 module).
+ * Конфигурация тестового приложения (используется модулем Yii2 в Codeception).
  */
 
 declare(strict_types=1);

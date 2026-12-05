@@ -11,7 +11,7 @@ interface ProductRepositoryInterface
     public function find(string $id): ?Product;
 
     /**
-     * @return array<string, Product> keyed by id
+     * @return array<string, Product> ключ — id
      */
     public function all(): array;
 }

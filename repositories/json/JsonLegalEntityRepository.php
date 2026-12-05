@@ -31,7 +31,7 @@ final class JsonLegalEntityRepository extends AbstractJsonRepository implements 
             }
         }
 
-        // Unreachable: validateAll() guarantees exactly one operator.
+        // Недостижимо: validateAll() гарантирует ровно одного оператора.
         throw new \LogicException('Delivery operator is not configured.');
     }
 

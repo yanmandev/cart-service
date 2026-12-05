@@ -7,7 +7,7 @@ namespace app\components\storage;
 use Yii;
 
 /**
- * Reads JSON data files (catalog, categories, legal entities, ...) from the data directory.
+ * Читает JSON-файлы с данными (каталог, категории, юрлица и т.д.) из каталога данных.
  */
 final class JsonFileReader
 {

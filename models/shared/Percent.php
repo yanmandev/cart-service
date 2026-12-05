@@ -7,7 +7,7 @@ namespace app\models\shared;
 use InvalidArgumentException;
 
 /**
- * Percent value in the range 0..100, may be fractional (e.g. 7.5).
+ * Процент в диапазоне 0..100, может быть дробным (например, 7.5).
  */
 final class Percent
 {
@@ -50,7 +50,7 @@ final class Percent
     }
 
     /**
-     * Number for API output: 10 instead of "10.0000", 7.5 instead of "7.5000".
+     * Число для вывода в API: 10 вместо "10.0000", 7.5 вместо "7.5000".
      */
     public function toNumber(): int|float
     {

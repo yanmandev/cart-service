@@ -1,7 +1,7 @@
 <?php
 
 /**
- * DI container definitions shared by all applications.
+ * Определения DI-контейнера, общие для всех приложений.
  */
 
 declare(strict_types=1);
