@@ -1,0 +1,30 @@
+[
+    { "id": "nutrition", "name": "Спортивное питание", "parentId": null, "hidden": false, "promotion": null },
+    {
+        "id": "protein", "name": "Протеин", "parentId": "nutrition", "hidden": false,
+        "promotion": { "percent": 10, "from": "2026-12-01", "to": "2026-12-31" }
+    },
+    { "id": "whey", "name": "Сывороточный протеин", "parentId": "protein", "hidden": false, "promotion": null },
+    {
+        "id": "plant-protein", "name": "Растительный протеин", "parentId": "protein", "hidden": true,
+        "promotion": { "percent": 20, "from": "2026-12-01", "to": "2026-12-31" }
+    },
+    { "id": "amino", "name": "Аминокислоты", "parentId": "nutrition", "hidden": false, "promotion": null },
+    {
+        "id": "bcaa", "name": "BCAA", "parentId": "amino", "hidden": false,
+        "promotion": { "percent": 15, "from": "2026-11-20", "to": "2026-12-10" }
+    },
+    { "id": "vitamins", "name": "Витамины", "parentId": "nutrition", "hidden": false, "promotion": null },
+    { "id": "merch", "name": "Мерч", "parentId": null, "hidden": false, "promotion": null },
+    {
+        "id": "clothing", "name": "Одежда", "parentId": "merch", "hidden": false,
+        "promotion": { "percent": 20, "from": "2026-12-01", "to": "2026-12-15" }
+    },
+    { "id": "tshirts", "name": "Футболки", "parentId": "clothing", "hidden": false, "promotion": null },
+    { "id": "hoodies", "name": "Худи", "parentId": "clothing", "hidden": false, "promotion": null },
+    { "id": "accessories", "name": "Аксессуары", "parentId": "merch", "hidden": false, "promotion": null },
+    {
+        "id": "new-year-sale", "name": "Новогодняя распродажа", "parentId": null, "hidden": false,
+        "promotion": { "percent": 25, "from": "2026-12-20", "to": "2027-01-10" }
+    }
+]

@@ -43,6 +43,10 @@
     "scripts": {
         "test": "codecept run Unit",
         "cs": "phpcs",
-        "cs-fix": "phpcbf"
+        "cs-fix": "phpcbf",
+        "check": [
+            "@test",
+            "@cs"
+        ]
     }
 }

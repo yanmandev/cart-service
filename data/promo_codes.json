@@ -1,0 +1,6 @@
+[
+    { "code": "WELCOME5", "percent": 5, "validFrom": "2026-01-01", "validTo": "2026-12-31", "minOrderAmount": null },
+    { "code": "WINTER10", "percent": 10, "validFrom": "2026-12-01", "validTo": "2027-02-28", "minOrderAmount": 5000 },
+    { "code": "BLACKFRIDAY", "percent": 15, "validFrom": "2026-11-27", "validTo": "2026-11-30", "minOrderAmount": null },
+    { "code": "NEWYEAR20", "percent": 20, "validFrom": "2026-12-25", "validTo": "2027-01-08", "minOrderAmount": 10000 }
+]

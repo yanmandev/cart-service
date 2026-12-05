@@ -1,0 +1,14 @@
+[
+    {
+        "id": "nutrition",
+        "name": "ООО «Спорт Нутришн»",
+        "inn": "7701000001",
+        "deliveryOperator": true
+    },
+    {
+        "id": "merch",
+        "name": "ООО «Спорт Мерч»",
+        "inn": "7701000002",
+        "deliveryOperator": false
+    }
+]

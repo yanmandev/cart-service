@@ -1,0 +1,12 @@
+[
+    { "id": "whey-gold-900", "name": "Сывороточный протеин 900 г", "price": 2990, "categoryIds": ["whey"], "legalEntityId": "nutrition" },
+    { "id": "whey-isolate-2000", "name": "Изолят протеина 2 кг", "price": 6490, "categoryIds": ["whey", "new-year-sale"], "legalEntityId": "nutrition" },
+    { "id": "plant-protein-750", "name": "Растительный протеин 750 г", "price": 2490, "categoryIds": ["plant-protein"], "legalEntityId": "nutrition" },
+    { "id": "bcaa-400", "name": "BCAA 2:1:1, 400 г", "price": 1590, "categoryIds": ["bcaa"], "legalEntityId": "nutrition" },
+    { "id": "omega3-120", "name": "Омега-3, 120 капсул", "price": 890, "categoryIds": ["vitamins"], "legalEntityId": "nutrition" },
+    { "id": "multivitamin-60", "name": "Мультивитамины, 60 таблеток", "price": 690, "categoryIds": ["vitamins", "new-year-sale"], "legalEntityId": "nutrition" },
+    { "id": "tshirt-logo-m", "name": "Футболка с логотипом, M", "price": 1490, "categoryIds": ["tshirts"], "legalEntityId": "merch" },
+    { "id": "hoodie-black-l", "name": "Худи чёрное, L", "price": 3990, "categoryIds": ["hoodies", "new-year-sale"], "legalEntityId": "merch" },
+    { "id": "shaker-700", "name": "Шейкер 700 мл", "price": 590, "categoryIds": ["accessories"], "legalEntityId": "merch" },
+    { "id": "gym-bag", "name": "Спортивная сумка", "price": 2790, "categoryIds": ["accessories"], "legalEntityId": "merch" }
+]

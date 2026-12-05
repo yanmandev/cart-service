@@ -12,6 +12,7 @@ return [
     'timeZone' => $_ENV['APP_TIMEZONE'] ?? 'Europe/Moscow',
     'language' => $_ENV['APP_LANGUAGE'] ?? 'ru-RU',
     'bootstrap' => ['log'],
+    'container' => require __DIR__ . '/container.php',
     'components' => [
         'cache' => [
             'class' => \yii\caching\FileCache::class,
