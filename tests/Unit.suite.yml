@@ -1,0 +1,10 @@
+# Codeception Unit suite: isolated tests of plain PHP classes.
+# The Yii2 module boots the application from config/test.php so Yii::$app is available.
+actor: UnitTester
+modules:
+  enabled:
+    - Asserts
+    - Yii2:
+        part: [init]
+        transaction: false
+        cleanup: false

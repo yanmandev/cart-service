@@ -1,6 +1,25 @@
-assets/*
-!assets/.gitignore
-protected/runtime/*
-!protected/runtime/.gitignore
-protected/data/*.db
-themes/classic/views/
+# IDE
+.idea
+.vscode
+
+# Composer
+/vendor
+composer.phar
+
+# Local env overrides (never commit secrets)
+.env.local
+.env.*.local
+
+# Yii runtime
+/runtime/*
+!/runtime/.gitignore
+/web/assets
+
+# Codeception
+/tests/Support/_generated
+/tests/Support/output/*
+!/tests/Support/output/.gitignore
+
+# OS
+.DS_Store
+Thumbs.db

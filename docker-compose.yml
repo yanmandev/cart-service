@@ -1,0 +1,16 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: cart-service-php
+    environment:
+      APP_ENV: dev
+    volumes:
+      - ./:/app
+      - composer-cache:/root/.composer/cache
+    ports:
+      - "${HTTP_PORT:-8090}:80"
+
+volumes:
+  composer-cache:

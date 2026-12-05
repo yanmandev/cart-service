@@ -1,0 +1,48 @@
+{
+    "name": "app/cart-service",
+    "description": "Cart calculation API service (Yii2 basic)",
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.2",
+        "ext-bcmath": "*",
+        "ext-json": "*",
+        "vlucas/phpdotenv": "^5.8",
+        "yiisoft/yii2": "^2.0"
+    },
+    "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-yii2": "^2.0",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "replace": {
+        "bower-asset/jquery": "*",
+        "bower-asset/inputmask": "*",
+        "bower-asset/punycode": "*",
+        "bower-asset/yii2-pjax": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "app\\tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        },
+        "process-timeout": 1800,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "codecept run Unit",
+        "cs": "phpcs",
+        "cs-fix": "phpcbf"
+    }
+}
