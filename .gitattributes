@@ -1,0 +1,8 @@
+# Always LF: the code runs in a Linux container (shebang in `yii`, .env, shell scripts).
+* text=auto eol=lf
+
+*.bat text eol=crlf
+
+*.ico binary
+*.png binary
+*.jpg binary
