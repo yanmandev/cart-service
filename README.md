@@ -70,5 +70,7 @@ data/         JSON-данные: каталог, категории, юрлиц�
 docker/       Dockerfile, php.ini, vhost Apache
 docs/         требования и решения
 models/       доменные классы (обычные PHP-классы, без Active Record)
+repositories/ интерфейсы репозиториев и их JSON-реализации
+services/     сервисы расчёта
 tests/        Codeception
 ```
