@@ -1,6 +1,6 @@
 # cart-service
 
-API-сервис расчёта корзины интернет-магазина (Yii2 basic, PHP 8.4).
+API-сервис расчёта корзины интернет-магазина (Yii2 basic, PHP 8.5).
 
 Требования задания: [docs/base.md](docs/base.md).
 

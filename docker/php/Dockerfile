@@ -1,8 +1,8 @@
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" bcmath intl zip opcache \
+    && docker-php-ext-install -j"$(nproc)" bcmath intl zip \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

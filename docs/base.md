@@ -100,7 +100,7 @@
 | Область | Решение |
 |---|---|
 | Фреймворк | Yii2 2.0.55, шаблон **basic**, урезанный под API (без views, assets, mailer, БД) |
-| Окружение | PHP 8.4 + Apache в Docker-контейнере (`docker compose`) |
+| Окружение | PHP 8.5 + Apache в Docker-контейнере (`docker compose`) |
 | Конфигурация | `vlucas/phpdotenv`; файлы `.env` (prod) и `.env.dev` (локальная разработка) |
 | Модели | Без Active Record — обычные PHP-классы |
 | Хранилище | JSON-файлы в `data/`: товары, категории, юрлица, промокоды и т.д. |
