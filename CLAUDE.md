@@ -34,7 +34,7 @@ controllers/   контроллеры; API — controllers/api
 data/          JSON-данные: products, categories, legal_entities, promo_codes, settings
 models/        предметная область: shared (Money, Percent, DateRange), catalog, promo, cart
 repositories/  интерфейсы репозиториев; json/ — реализации поверх JsonFileReader
-services/      сервисы расчёта: CategoryTree, DeliveryCalculator, GiftResolver
+services/      сервисы расчёта: CategoryTree, DeliveryCalculator, GiftResolver, PaymentSplitter
   pricing/     скидки-стратегии (DiscountInterface), LinePricer, PromoCodeValidator
 tests/Unit/    тесты, структура повторяет код
 ```
