@@ -37,4 +37,20 @@ final readonly class PromoCodeCheck
     {
         return $this->promoCode ?? throw new LogicException(sprintf('Promo code "%s" is not applied.', $this->code));
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        return [
+            'code' => $this->code,
+            'applied' => $this->isApplied(),
+            'percent' => $this->promoCode?->percent->toNumber(),
+            'rejection' => $this->rejection === null ? null : [
+                'reason' => $this->rejection->value,
+                'message' => $this->rejection->message(),
+            ],
+        ];
+    }
 }

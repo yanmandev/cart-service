@@ -21,4 +21,19 @@ final readonly class PaymentResult
     ) {
         $this->total = $goods->add($delivery);
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        return [
+            'legalEntityId' => $this->legalEntity->id,
+            'legalEntityName' => $this->legalEntity->name,
+            'inn' => $this->legalEntity->inn,
+            'goods' => $this->goods->toRubles(),
+            'delivery' => $this->delivery->toRubles(),
+            'total' => $this->total->toRubles(),
+        ];
+    }
 }

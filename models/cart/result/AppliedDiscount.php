@@ -21,4 +21,16 @@ final readonly class AppliedDiscount
         public ?string $source = null,
     ) {
     }
+
+    /**
+     * @return array{type: string, percent: int|float, source: string|null}
+     */
+    public function toArray(): array
+    {
+        return [
+            'type' => $this->type->value,
+            'percent' => $this->percent->toNumber(),
+            'source' => $this->source,
+        ];
+    }
 }

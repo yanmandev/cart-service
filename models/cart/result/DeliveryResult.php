@@ -23,4 +23,17 @@ final readonly class DeliveryResult
     {
         return $this->price->isZero();
     }
+
+    /**
+     * @return array{type: string, price: int, basePrice: int, free: bool}
+     */
+    public function toArray(): array
+    {
+        return [
+            'type' => $this->type->value,
+            'price' => $this->price->toRubles(),
+            'basePrice' => $this->basePrice->toRubles(),
+            'free' => $this->isFree(),
+        ];
+    }
 }
