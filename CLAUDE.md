@@ -31,6 +31,7 @@ curl http://localhost:8090/api/ping       # проверка API
 components/    инфраструктура: базовый ApiController, конверт ответа, часы, чтение JSON
 config/        bootstrap (dotenv), common/web/console/test, container (DI), routes
 controllers/   контроллеры; API — controllers/api
+forms/         формы запросов (yii\base\Model): проверка входа и сборка доменных объектов
 data/          JSON-данные: products, categories, legal_entities, promo_codes, settings
 models/        предметная область: shared (Money, Percent, DateRange), catalog, promo, cart
 repositories/  интерфейсы репозиториев; json/ — реализации поверх JsonFileReader

@@ -29,4 +29,20 @@ abstract class ApiController extends Controller
             ],
         ];
     }
+
+    /**
+     * Ответ 422 с ошибками по полям; конверт добавит ApiResponseEnvelope.
+     *
+     * @param array<string, list<string>> $errors поле → сообщения
+     * @return array{message: string, errors: array<string, list<string>>}
+     */
+    protected function validationError(array $errors, string $message = 'Ошибка в данных запроса.'): array
+    {
+        $this->response->setStatusCode(422);
+
+        return [
+            'message' => $message,
+            'errors' => $errors,
+        ];
+    }
 }
