@@ -1,0 +1,16 @@
+# В продакшен-образ попадают только код приложения и данные; зависимости ставятся при сборке.
+.git
+.idea
+.vscode
+vendor
+runtime/*
+!runtime/.gitignore
+tests
+docs
+.env.local
+.env.*.local
+docker-compose.yml
+codeception.yml
+phpcs.xml.dist
+CLAUDE.md
+*.md

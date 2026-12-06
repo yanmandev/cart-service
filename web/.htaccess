@@ -1,4 +1,8 @@
 RewriteEngine on
+
+# Корень сайта ведёт на страницу корзины.
+RewriteRule ^$ /cart/ [R=302,L]
+
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule . index.php [L]

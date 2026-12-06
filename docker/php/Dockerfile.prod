@@ -1,0 +1,42 @@
+# Образ для хостинга (Render и т.п.): код и зависимости внутри образа, без dev-пакетов,
+# режим prod, Apache слушает порт из переменной PORT.
+#
+# Локально:
+#   docker build -f docker/php/Dockerfile.prod -t cart-service:prod .
+#   docker run --rm -p 8091:8080 cart-service:prod
+
+FROM php:8.5-apache
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip libicu-dev libzip-dev \
+    && docker-php-ext-install -j"$(nproc)" bcmath intl zip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-app.ini
+COPY docker/php/php.prod.ini /usr/local/etc/php/conf.d/zz-prod.ini
+COPY docker/apache/vhost.conf /etc/apache2/sites-available/000-default.conf
+
+# Хостинг сам назначает порт через PORT; Apache подставляет ${PORT} из окружения при старте.
+RUN a2enmod rewrite headers \
+    && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-enabled/zz-hide-version.conf \
+    && sed -i 's/^Listen 80$/Listen ${PORT}/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf
+
+WORKDIR /app
+
+# Сначала только зависимости — слой кэшируется, пока не меняется composer.lock.
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-autoloader --no-scripts
+
+COPY . .
+RUN composer dump-autoload --no-dev --no-interaction \
+    && mkdir -p runtime \
+    && chown -R www-data:www-data runtime
+
+ENV APP_ENV=prod \
+    APP_DEBUG=false \
+    PORT=8080
+
+EXPOSE 8080

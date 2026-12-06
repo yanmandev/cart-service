@@ -23,7 +23,10 @@ docker compose exec php composer cs       # phpcs
 docker compose exec php composer cs-fix   # phpcbf
 docker compose exec php composer check    # тесты + phpcs; должен быть зелёным перед коммитом
 curl http://localhost:8090/api/ping       # проверка API
+docker build -f docker/php/Dockerfile.prod -t cart-service:prod .   # продакшен-образ (Render, render.yaml)
 ```
+
+Локальный `docker/php/Dockerfile` — для разработки (код подключён томом). Продакшен — `docker/php/Dockerfile.prod`: код и зависимости без dev внутри образа, `APP_ENV=prod`, порт из `PORT`. Новые файлы, не нужные в образе, добавляем в `.dockerignore`.
 
 ## Структура
 

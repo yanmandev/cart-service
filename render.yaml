@@ -1,0 +1,15 @@
+# Blueprint для Render: Dashboard → New → Blueprint → выбрать этот репозиторий.
+services:
+  - type: web
+    name: cart-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/php/Dockerfile.prod
+    dockerContext: .
+    healthCheckPath: /api/ping
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: APP_DEBUG
+        value: "false"

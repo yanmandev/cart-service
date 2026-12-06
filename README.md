@@ -19,7 +19,31 @@ docker compose exec php composer install
 curl http://localhost:8090/api/ping
 ```
 
-Страница корзины: **http://localhost:8090/cart/**
+Страница корзины: **http://localhost:8090/cart/** (корень сайта перенаправляет туда же).
+
+## Деплой (Render)
+
+Для хостинга есть отдельный образ [docker/php/Dockerfile.prod](docker/php/Dockerfile.prod). В отличие от локального, в нём:
+
+- код и зависимости лежат внутри образа, dev-пакеты не ставятся (`composer install --no-dev`);
+- режим `prod`, отладка выключена: в ошибках не видно внутренних классов;
+- opcache не проверяет файлы на изменения, Apache скрывает свою версию;
+- Apache слушает порт из переменной `PORT` (по умолчанию 8080) — хостинг назначает его сам.
+
+Проверить образ локально:
+
+```bash
+docker build -f docker/php/Dockerfile.prod -t cart-service:prod .
+docker run --rm -p 8091:8080 cart-service:prod      # http://localhost:8091/cart/
+```
+
+Выложить на [Render](https://render.com) (бесплатный тариф):
+
+1. Запушить репозиторий на GitHub.
+2. В Render: **New → Blueprint** → выбрать репозиторий. Настройки возьмутся из [render.yaml](render.yaml): Docker-сервис на бесплатном тарифе, проверка здоровья через `/api/ping`, автодеплой при пуше.
+3. Через несколько минут сервис будет доступен по адресу вида `https://cart-service-xxxx.onrender.com/cart/`.
+
+Бесплатный сервис засыпает после ~15 минут без запросов; первый запрос после этого идёт 30–60 секунд. Перед показом стоит открыть страницу заранее.
 
 ## Страница корзины
 
