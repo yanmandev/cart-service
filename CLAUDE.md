@@ -38,6 +38,7 @@ repositories/  интерфейсы репозиториев; json/ — реал
 services/      сервисы расчёта: CartCalculator, CategoryTree, DeliveryCalculator, GiftResolver, PaymentSplitter
   pricing/     скидки-стратегии (DiscountInterface), LinePricer, PromoCodeValidator
 tests/Unit/    тесты, структура повторяет код
+web/cart/      страница корзины: Vue 3 с CDN без сборки (index.html, app.js, style.css), расчёт только через API
 ```
 
 ## Соглашения по коду

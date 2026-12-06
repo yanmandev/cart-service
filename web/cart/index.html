@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корзина — расчёт заказа</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Vue 3 подключается файлом, без сборки -->
+    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body>
+<div id="app" class="page" v-cloak>
+    <header class="page__header">
+        <h1>Корзина</h1>
+        <p class="muted">Расчёт заказа на сервере: скидки, промокод, подарок, доставка и платежи по юрлицам.</p>
+    </header>
+
+    <p v-if="loadError" class="alert alert--error">{{ loadError }}</p>
+
+    <div class="layout" v-else>
+        <!-- Левая колонка: что покупаем и на каких условиях -->
+        <section class="column">
+            <div class="card">
+                <h2>Добавить товар</h2>
+                <form class="add-form" @submit.prevent="addItem">
+                    <label class="field field--grow">
+                        <span class="field__label">Товар</span>
+                        <select v-model="newItem.productId" required>
+                            <option value="" disabled>Выберите товар</option>
+                            <optgroup v-for="group in productGroups" :key="group.id" :label="group.name">
+                                <option v-for="product in group.products" :key="product.id" :value="product.id">
+                                    {{ product.name }} — {{ rub(product.price) }}{{ product.promotion ? ` (акция −${product.promotion.percent}%)` : '' }}
+                                </option>
+                            </optgroup>
+                        </select>
+                    </label>
+                    <label class="field field--qty">
+                        <span class="field__label">Кол-во</span>
+                        <input type="number" min="1" max="999" step="1" v-model.number="newItem.quantity" required>
+                    </label>
+                    <button class="button" type="submit" :disabled="!newItem.productId">Добавить</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>В корзине</h2>
+                <p v-if="!items.length" class="muted">Корзина пуста — добавьте товар.</p>
+                <ul v-else class="cart-list">
+                    <li v-for="(item, index) in items" :key="item.productId" class="cart-list__item">
+                        <div class="cart-list__name">
+                            {{ productName(item.productId) }}
+                            <span class="muted small">{{ rub(productById[item.productId]?.price) }} за шт.</span>
+                        </div>
+                        <input class="cart-list__qty" type="number" min="1" max="999" step="1"
+                               v-model.number="item.quantity" aria-label="Количество">
+                        <button class="button button--ghost" type="button" @click="removeItem(index)" aria-label="Удалить">✕</button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Условия</h2>
+
+                <fieldset class="options">
+                    <legend class="field__label">Доставка</legend>
+                    <label v-for="delivery in settings.deliveryTypes" :key="delivery.type" class="radio">
+                        <input type="radio" :value="delivery.type" v-model="deliveryType">
+                        {{ delivery.name }} — {{ rub(delivery.price) }}
+                        <span class="muted small">{{ delivery.canBeFree ? `бесплатно от ${rub(settings.bonusThreshold)}` : 'всегда платная' }}</span>
+                    </label>
+                </fieldset>
+
+                <label class="checkbox">
+                    <input type="checkbox" v-model="registeredCustomer">
+                    Зарегистрированный покупатель (−{{ settings.registeredCustomerDiscountPercent }}%)
+                </label>
+
+                <form class="promo" @submit.prevent="applyPromo">
+                    <label class="field field--grow">
+                        <span class="field__label">Промокод</span>
+                        <input type="text" v-model.trim="promoInput" maxlength="64" placeholder="Например, WINTER10">
+                    </label>
+                    <button class="button" type="submit" :disabled="!promoInput">Применить</button>
+                    <button v-if="promoCode" class="button button--ghost" type="button" @click="clearPromo">Убрать</button>
+                </form>
+                <p v-if="result?.promoCode && !errors.length" class="promo__status"
+                   :class="result.promoCode.applied ? 'promo__status--ok' : 'promo__status--error'">
+                    <template v-if="result.promoCode.applied">
+                        Промокод {{ result.promoCode.code }} применён: −{{ result.promoCode.percent }}%
+                    </template>
+                    <template v-else>
+                        Промокод {{ result.promoCode.code }} не применён: {{ result.promoCode.rejection.message }}
+                    </template>
+                </p>
+            </div>
+        </section>
+
+        <!-- Правая колонка: расчёт с сервера -->
+        <section class="column">
+            <div class="card">
+                <div class="card__title">
+                    <h2>Расчёт</h2>
+                    <span v-if="loading" class="muted small">считаем…</span>
+                </div>
+
+                <p v-if="!items.length" class="muted">Добавьте товары, чтобы увидеть расчёт.</p>
+
+                <div v-else-if="errors.length" class="alert alert--error">
+                    <p>Расчёт не выполнен:</p>
+                    <ul><li v-for="error in errors" :key="error">{{ error }}</li></ul>
+                </div>
+
+                <template v-else-if="result">
+                    <div class="bonus" :class="{ 'bonus--reached': bonusReached }">
+                        <div class="bonus__bar"><div class="bonus__fill" :style="{ width: bonusProgress + '%' }"></div></div>
+                        <p v-if="bonusReached">
+                            🎁 {{ settings.gift?.name }} в подарок<template v-if="deliveryCanBeFree"> и бесплатная доставка</template>
+                        </p>
+                        <p v-else>
+                            До подарка<template v-if="deliveryCanBeFree"> и бесплатной доставки</template>
+                            осталось {{ rub(settings.bonusThreshold - result.totals.goods) }}
+                        </p>
+                    </div>
+
+                    <table class="lines">
+                        <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th class="num">Цена</th>
+                            <th class="num">Кол-во</th>
+                            <th class="num">Сумма</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="line in result.items" :key="line.productId + (line.gift ? '-gift' : '')"
+                            :class="{ 'lines__gift': line.gift }">
+                            <td>
+                                <div>{{ line.name }}</div>
+                                <div class="muted small">{{ legalEntityName(line.legalEntityId) }}</div>
+                                <div class="chips">
+                                    <span v-if="line.gift" class="chip chip--gift">Подарок</span>
+                                    <span v-for="discount in line.discounts" :key="discount.type" class="chip">
+                                        {{ discountLabel(discount) }} −{{ discount.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="num">
+                                <div v-if="line.unitPrice !== line.basePrice" class="old-price">{{ rub(line.basePrice) }}</div>
+                                <div>{{ rub(line.unitPrice) }}</div>
+                            </td>
+                            <td class="num">{{ line.quantity }}</td>
+                            <td class="num strong">{{ rub(line.total) }}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <dl class="totals">
+                        <div><dt>Товары без скидок</dt><dd>{{ rub(result.totals.subtotal) }}</dd></div>
+                        <div v-if="result.totals.discount"><dt>Скидки</dt><dd class="discount">−{{ rub(result.totals.discount) }}</dd></div>
+                        <div><dt>Товары</dt><dd>{{ rub(result.totals.goods) }}</dd></div>
+                        <div>
+                            <dt>Доставка: {{ deliveryName(result.delivery.type) }}</dt>
+                            <dd>
+                                <template v-if="result.delivery.free">
+                                    <span class="old-price">{{ rub(result.delivery.basePrice) }}</span> бесплатно
+                                </template>
+                                <template v-else>{{ rub(result.delivery.price) }}</template>
+                            </dd>
+                        </div>
+                        <div class="totals__total"><dt>Итого к оплате</dt><dd>{{ rub(result.totals.total) }}</dd></div>
+                    </dl>
+                </template>
+            </div>
+
+            <div class="card" v-if="items.length && result && !errors.length">
+                <h2>Платежи</h2>
+                <p class="muted small">Оплата делится по продавцам; доставку получает юрлицо, которое её выполняет.</p>
+                <div class="payments">
+                    <div v-for="payment in result.payments" :key="payment.legalEntityId" class="payment">
+                        <div class="payment__name">{{ payment.legalEntityName }}</div>
+                        <div class="muted small">ИНН {{ payment.inn }}</div>
+                        <dl>
+                            <div><dt>Товары</dt><dd>{{ rub(payment.goods) }}</dd></div>
+                            <div v-if="payment.delivery"><dt>Доставка</dt><dd>{{ rub(payment.delivery) }}</dd></div>
+                        </dl>
+                        <div class="payment__total">{{ rub(payment.total) }}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
