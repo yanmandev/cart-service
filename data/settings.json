@@ -1,6 +1,6 @@
 {
     "registeredCustomerDiscountPercent": 5,
-    "giftThreshold": 7000,
+    "bonusThreshold": 7000,
     "giftProductId": "shaker-700",
     "deliveryPrices": {
         "standard": 390,

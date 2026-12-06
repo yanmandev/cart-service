@@ -19,6 +19,11 @@ use app\repositories\LegalEntityRepositoryInterface;
 use app\repositories\ProductRepositoryInterface;
 use app\repositories\PromoCodeRepositoryInterface;
 use app\repositories\SettingsRepositoryInterface;
+use app\services\pricing\CategoryPromotionDiscount;
+use app\services\pricing\LinePricer;
+use app\services\pricing\PromoCodeDiscount;
+use app\services\pricing\RegisteredCustomerDiscount;
+use yii\di\Container;
 
 $params = require __DIR__ . '/params.php';
 
@@ -34,5 +39,12 @@ return [
         LegalEntityRepositoryInterface::class => JsonLegalEntityRepository::class,
         PromoCodeRepositoryInterface::class => JsonPromoCodeRepository::class,
         SettingsRepositoryInterface::class => JsonSettingsRepository::class,
+
+        // Порядок важен: скидки применяются по очереди, каждая — к уже сниженной цене.
+        LinePricer::class => static fn (Container $container): LinePricer => new LinePricer(
+            $container->get(CategoryPromotionDiscount::class),
+            $container->get(RegisteredCustomerDiscount::class),
+            $container->get(PromoCodeDiscount::class),
+        ),
     ],
 ];

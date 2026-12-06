@@ -35,7 +35,7 @@ final class JsonSettingsRepository implements SettingsRepositoryInterface
         try {
             return new ShopSettings(
                 registeredCustomerDiscount: Percent::of($data['registeredCustomerDiscountPercent'] ?? ''),
-                giftThreshold: Money::of($data['giftThreshold'] ?? ''),
+                bonusThreshold: Money::of($data['bonusThreshold'] ?? ''),
                 giftProductId: $data['giftProductId'] ?? '',
                 deliveryPrices: array_map(
                     static fn (int|string $price): Money => Money::of($price),

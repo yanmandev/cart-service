@@ -34,7 +34,8 @@ controllers/   контроллеры; API — controllers/api
 data/          JSON-данные: products, categories, legal_entities, promo_codes, settings
 models/        предметная область: shared (Money, Percent, DateRange), catalog, promo, cart
 repositories/  интерфейсы репозиториев; json/ — реализации поверх JsonFileReader
-services/      сервисы расчёта (CategoryTree, далее скидки, доставка, платежи, калькулятор)
+services/      сервисы расчёта: CategoryTree, DeliveryCalculator, GiftResolver
+  pricing/     скидки-стратегии (DiscountInterface), LinePricer, PromoCodeValidator
 tests/Unit/    тесты, структура повторяет код
 ```
 
@@ -45,11 +46,12 @@ tests/Unit/    тесты, структура повторяет код
 - Ответ API всегда в конверте `{"success": bool, "status": int, "data": ...}` (`ApiResponseEnvelope`), контроллеры возвращают только `data`.
 - Ошибки данных в JSON — `StorageException` с указанием файла и номера записи.
 - Сообщения исключений пишем на английском.
-- Коммиты — на русском, короткие; коммитим только после зелёного `composer check`.
+- Сообщения коммитов — на русском, короткие.
 
 ## Правила
 
 - **Комментарии к коду пишем на русском** (PHPDoc, однострочные, комментарии в конфигах).
+- **Не коммитим самостоятельно.** Коммиты делает разработчик; изменения оставляем в рабочей копии, коммит — только по явной просьбе. Перед тем как отдать работу, прогоняем `composer check`.
 - **Тесты пишем только по запросу.** Без явной просьбы новые тесты не добавляем.
 - **Над каждым тест-кейсом — краткий комментарий**, что именно проверяется:
 

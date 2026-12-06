@@ -10,16 +10,17 @@ use app\models\shared\Percent;
 use InvalidArgumentException;
 
 /**
- * Общие правила магазина: скидка зарегистрированному покупателю, порог подарка, цены доставки.
+ * Общие правила магазина: скидка зарегистрированному покупателю, бонусный порог, цены доставки.
  */
 final readonly class ShopSettings
 {
     /**
+     * @param Money $bonusThreshold сумма заказа, от которой покупатель получает подарок и бесплатную доставку
      * @param array<string, Money> $deliveryPrices ключ — значение DeliveryType
      */
     public function __construct(
         public Percent $registeredCustomerDiscount,
-        public Money $giftThreshold,
+        public Money $bonusThreshold,
         public string $giftProductId,
         private array $deliveryPrices,
     ) {
@@ -33,5 +34,13 @@ final readonly class ShopSettings
     public function deliveryPrice(DeliveryType $type): Money
     {
         return $this->deliveryPrices[$type->value];
+    }
+
+    /**
+     * Достигнут ли бонусный порог: порог включается, сравнивается сумма товаров после всех скидок.
+     */
+    public function isBonusThresholdReached(Money $goodsTotal): bool
+    {
+        return $goodsTotal->greaterThanOrEqual($this->bonusThreshold);
     }
 }

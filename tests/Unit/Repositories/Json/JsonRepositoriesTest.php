@@ -128,7 +128,7 @@ final class JsonRepositoriesTest extends Unit
     {
         $repository = new JsonSettingsRepository($this->readerWith(['settings.json' => [
             'registeredCustomerDiscountPercent' => 5,
-            'giftThreshold' => 7000,
+            'bonusThreshold' => 7000,
             'giftProductId' => 'shaker',
             'deliveryPrices' => ['standard' => 390, 'express' => 790],
         ]]));
@@ -136,7 +136,7 @@ final class JsonRepositoriesTest extends Unit
         $settings = $repository->get();
 
         $this->assertSame(5, $settings->registeredCustomerDiscount->toNumber());
-        $this->assertSame(7000, $settings->giftThreshold->toRubles());
+        $this->assertSame(7000, $settings->bonusThreshold->toRubles());
         $this->assertSame(790, $settings->deliveryPrice(DeliveryType::Express)->toRubles());
     }
 
@@ -145,7 +145,7 @@ final class JsonRepositoriesTest extends Unit
     {
         $repository = new JsonSettingsRepository($this->readerWith(['settings.json' => [
             'registeredCustomerDiscountPercent' => 5,
-            'giftThreshold' => 7000,
+            'bonusThreshold' => 7000,
             'giftProductId' => 'shaker',
             'deliveryPrices' => ['standard' => 390],
         ]]));
